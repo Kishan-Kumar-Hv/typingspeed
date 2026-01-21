@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CodeType — V4</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- TOP NAV -->
+  <nav class="nav">
+    <div class="brand">
+      <div class="dot"></div>
+      <div class="brandText">CodeType <span>V4</span></div>
+    </div>
+
+    <div class="navActions">
+      <button class="iconBtn" id="toggleTheme" title="Toggle theme">🌗</button>
+
+      <label class="pill">
+        <input type="checkbox" id="soundToggle">
+        <span>🔊 Sound</span>
+      </label>
+
+      <button class="ghostBtn" id="openHelp">?</button>
+    </div>
+  </nav>
+
+  <!-- MAIN LAYOUT -->
+  <main class="layout">
+
+    <!-- LEFT: SETTINGS + LEADERBOARD -->
+    <aside class="panel">
+      <div class="panelHeader">
+        <h3>Setup</h3>
+        <p>Choose your test and start typing.</p>
+      </div>
+
+      <div class="form">
+        <div class="row">
+          <label>Language</label>
+          <select id="languageSelect">
+            <option value="js">JavaScript</option>
+            <option value="python">Python</option>
+            <option value="java">Java</option>
+            <option value="cpp">C++</option>
+          </select>
+        </div>
+
+        <div class="row">
+          <label>Difficulty</label>
+          <select id="difficultySelect">
+            <option value="easy">Easy</option>
+            <option value="medium" selected>Medium</option>
+            <option value="hard">Hard</option>
+          </select>
+        </div>
+
+        <div class="row">
+          <label>Time</label>
+          <select id="timeSelect">
+            <option value="30">30s</option>
+            <option value="60" selected>60s</option>
+            <option value="120">120s</option>
+          </select>
+        </div>
+
+        <div class="row inline">
+          <label class="pill">
+            <input type="checkbox" id="strictMode">
+            <span>⚡ Strict Mode</span>
+          </label>
+
+          <button class="primaryBtn" id="startBtn">Start</button>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="panelHeader">
+        <h3>Leaderboard</h3>
+        <p>Saved locally in your browser.</p>
+      </div>
+
+      <div class="filters">
+        <select id="boardLang">
+          <option value="all">All Lang</option>
+          <option value="JavaScript">JavaScript</option>
+          <option value="Python">Python</option>
+          <option value="Java">Java</option>
+          <option value="C++">C++</option>
+        </select>
+
+        <select id="boardDiff">
+          <option value="all">All Levels</option>
+          <option value="easy">Easy</option>
+          <option value="medium">Medium</option>
+          <option value="hard">Hard</option>
+        </select>
+      </div>
+
+      <div id="leaderboard" class="leaderboard"></div>
+      <button id="clearBoard" class="dangerBtn">Clear Leaderboard</button>
+    </aside>
+
+    <!-- CENTER: TEST AREA -->
+    <section class="workspace">
+      <!-- hero -->
+      <div class="hero" id="hero">
+        <h1>Type code like a pro.</h1>
+        <p>Measure your real coding speed: brackets, syntax and rhythm. Not normal words.</p>
+        <div class="heroBtns">
+          <button class="primaryBtn" id="heroStart">Start a test</button>
+          <button class="ghostBtn" id="randomize">Next snippet</button>
+        </div>
+      </div>
+
+      <!-- live stats bar -->
+      <div class="liveBar" id="liveBar">
+        <div class="metric">
+          <div class="k">Time</div>
+          <div class="v" id="timeLeft">60</div>
+        </div>
+        <div class="metric">
+          <div class="k">CWPM</div>
+          <div class="v" id="wpm">0</div>
+        </div>
+        <div class="metric">
+          <div class="k">Accuracy</div>
+          <div class="v" id="accuracy">100%</div>
+        </div>
+        <div class="metric">
+          <div class="k">Errors</div>
+          <div class="v" id="errors">0</div>
+        </div>
+        <div class="metric">
+          <div class="k">🔥 Streak</div>
+          <div class="v" id="streak">0</div>
+        </div>
+
+        <div class="progressWrap">
+          <div class="progress">
+            <div class="progressFill" id="progressFill"></div>
+          </div>
+          <div class="tiny" id="progressText">Ready</div>
+        </div>
+      </div>
+
+      <!-- code zone -->
+      <div class="codeCard">
+        <div class="codeHeader">
+          <div class="tag" id="modeTag">Medium • Normal</div>
+          <div class="chips" id="weakChips"></div>
+          <div class="rightBtns">
+            <button class="ghostBtn" id="restartBtn">Restart</button>
+            <button class="ghostBtn" id="nextSnippetBtn">Next</button>
+            <button class="ghostBtn" id="focusBtn">Focus</button>
+          </div>
+        </div>
+
+        <div class="codeBox" id="codeBox"></div>
+
+        <textarea id="typingArea" placeholder="Press Start to begin..." disabled></textarea>
+      </div>
+
+      <!-- personal best -->
+      <div class="pbCard">
+        <div class="pbItem">
+          <div class="pbK">Best CWPM</div>
+          <div class="pbV" id="bestWpm">0</div>
+        </div>
+        <div class="pbItem">
+          <div class="pbK">Best Accuracy</div>
+          <div class="pbV" id="bestAcc">0%</div>
+        </div>
+        <div class="pbItem">
+          <div class="pbK">Best Consistency</div>
+          <div class="pbV" id="bestCons">0%</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- RESULT MODAL -->
+  <section class="modal hidden" id="resultCard">
+    <div class="modalBox">
+      <div class="modalTop">
+        <h2>Result</h2>
+        <button class="iconBtn" id="closeResult">✕</button>
+      </div>
+
+      <div class="resultGrid">
+        <div class="resultItem"><div class="rk">CWPM</div><div class="rv" id="finalWpm"></div></div>
+        <div class="resultItem"><div class="rk">Accuracy</div><div class="rv" id="finalAcc"></div></div>
+        <div class="resultItem"><div class="rk">Errors</div><div class="rv" id="finalErr"></div></div>
+        <div class="resultItem"><div class="rk">Typed</div><div class="rv" id="finalChars"></div></div>
+        <div class="resultItem"><div class="rk">Language</div><div class="rv" id="finalLang"></div></div>
+        <div class="resultItem"><div class="rk">Level</div><div class="rv" id="finalDiff"></div></div>
+        <div class="resultItem"><div class="rk">Mode</div><div class="rv" id="finalMode"></div></div>
+        <div class="resultItem"><div class="rk">Consistency</div><div class="rv" id="finalCons"></div></div>
+      </div>
+
+      <div class="weakBox">
+        <div class="weakTitle">Weakness Analyzer</div>
+        <div id="weaknessBox" class="weakness"></div>
+      </div>
+
+      <div class="modalBtns">
+        <button class="primaryBtn" id="saveScoreBtn">Save to Leaderboard</button>
+        <button class="ghostBtn" id="shareBtn">Share as Image</button>
+      </div>
+
+      <!-- Share card -->
+      <div class="shareCard hidden" id="shareCard">
+        <div class="shareBrand">CodeType V4</div>
+        <div class="shareLine" id="shareLine"></div>
+        <div class="shareSmall" id="shareSmall"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HELP MODAL -->
+  <section class="modal hidden" id="helpModal">
+    <div class="modalBox">
+      <div class="modalTop">
+        <h2>How it works</h2>
+        <button class="iconBtn" id="closeHelp">✕</button>
+      </div>
+      <div class="helpText">
+        <p><b>CWPM</b> = code characters typed per minute (like WPM but for code).</p>
+        <p><b>Strict Mode</b> blocks wrong characters to force perfect syntax.</p>
+        <p><b>Next</b> changes snippet without changing your settings.</p>
+      </div>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
